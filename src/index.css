@@ -1,0 +1,123 @@
+@import url('https://fonts.cdnfonts.com/css/georgia-pro-cond');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+  font-family: 'Georgia Pro Cond', Georgia, serif;
+}
+
+body {
+  @apply bg-black text-white;
+  background: radial-gradient(circle at center, rgba(220, 38, 38, 0.15), transparent 60%),
+              radial-gradient(circle at top left, rgba(220, 38, 38, 0.1), transparent 40%),
+              radial-gradient(circle at top right, rgba(220, 38, 38, 0.1), transparent 40%),
+              radial-gradient(circle at bottom left, rgba(220, 38, 38, 0.1), transparent 40%),
+              radial-gradient(circle at bottom right, rgba(220, 38, 38, 0.1), transparent 40%);
+  background-color: black;
+  background-attachment: fixed;
+}
+
+.booking-button {
+  background: rgba(139, 0, 0, 0.3);
+  color: white;
+  border: 1px solid rgba(139, 0, 0, 0.5);
+  box-shadow: 0 0 20px rgba(139, 0, 0, 0.3),
+              inset 0 0 15px rgba(139, 0, 0, 0.3);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(5px);
+}
+
+.booking-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.1),
+    transparent
+  );
+  transition: 0.5s;
+}
+
+.booking-button:hover::before {
+  left: 100%;
+}
+
+.booking-button:hover {
+  background: rgba(160, 0, 0, 0.4);
+  box-shadow: 0 0 30px rgba(139, 0, 0, 0.5),
+              inset 0 0 20px rgba(139, 0, 0, 0.4);
+}
+
+.animated-bg {
+  position: relative;
+}
+
+.animated-bg::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), 
+              rgba(220, 38, 38, 0.15), 
+              transparent 40%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.animated-bg:hover::before {
+  opacity: 1;
+}
+
+.glass {
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(220, 38, 38, 0.2);
+}
+
+.hover-card {
+  box-shadow: 0 0 20px rgba(220, 38, 38, 0.1);
+  transition: box-shadow 0.3s ease;
+}
+
+.hover-card:hover {
+  box-shadow: 0 0 30px rgba(220, 38, 38, 0.2);
+}
+
+.gradient-text {
+  background: linear-gradient(to right, #fff, #dc2626);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.glow-text {
+  text-shadow: 0 0 10px rgba(220, 38, 38, 0.3);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 1s ease-out forwards;
+}
